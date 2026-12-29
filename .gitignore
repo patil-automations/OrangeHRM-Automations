@@ -1,0 +1,23 @@
+
+# Dependencies
+node_modules/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Assignment reference
+Scenario_2_HRMS_Employee_Lifecycle.pdf
+
+# Playwright reports
+playwright-report/
+test-results/
+playwright/.cache/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Debug logs
+npm-debug.log*
