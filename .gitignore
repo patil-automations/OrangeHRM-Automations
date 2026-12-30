@@ -14,6 +14,7 @@ Scenario_2_HRMS_Employee_Lifecycle.pdf
 playwright-report/
 test-results/
 playwright/.cache/
+playwright/.auth/
 
 # Operating system files
 .DS_Store

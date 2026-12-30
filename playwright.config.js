@@ -1,6 +1,7 @@
 
 import 'dotenv/config';
 import { defineConfig } from '@playwright/test';
+import { AUTH_STATE_PATH } from './fixtures/pageFixtures.js';
 
 const baseURL = process.env.BASE_URL;
 
@@ -11,7 +12,7 @@ if (!baseURL) {
 export default defineConfig({
   testDir: './tests',
 
-  timeout: 60_000,
+  timeout: 120_000,
 
   expect: {
     timeout: 10_000,
@@ -31,18 +32,28 @@ export default defineConfig({
 
   use: {
     baseURL,
-    headless: true,
+    headless: false,
     actionTimeout: 15_000,
     navigationTimeout: 30_000,
     screenshot: 'only-on-failure',
     trace: 'retain-on-failure',
+    launchOptions: {
+      slowMo: 2500,
+    },
   },
 
   projects: [
     {
+      name: 'setup',
+      testMatch: /auth\.setup\.js/,
+    },
+    {
       name: 'chromium',
+      dependencies: ['setup'],
+      testIgnore: /auth\.setup\.js/,
       use: {
         browserName: 'chromium',
+        storageState: AUTH_STATE_PATH,
       },
     },
   ],
